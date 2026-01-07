@@ -1,0 +1,22 @@
+[
+  {
+    "model": "category.category",
+    "pk": 1,
+    "fields": {
+      "category_name": "Dresses",
+      "slug": "dresses",
+      "description": "Dress category products",
+      "cat_image": ""
+    }
+  },
+  {
+    "model": "category.category",
+    "pk": 2,
+    "fields": {
+      "category_name": "Mobile Phones",
+      "slug": "mobile-phones",
+      "description": "Mobile phone category products",
+      "cat_image": ""
+    }
+  }
+]

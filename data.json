@@ -1,0 +1,300 @@
+[
+  {
+    "model": "category.category",
+    "pk": 1,
+    "fields": {
+      "category_name": "Dresses",
+      "slug": "dresses",
+      "description": "Dress category products",
+      "cat_image": ""
+    }
+  },
+  {
+    "model": "category.category",
+    "pk": 2,
+    "fields": {
+      "category_name": "Mobile Phones",
+      "slug": "mobile-phones",
+      "description": "Mobile phone category products",
+      "cat_image": ""
+    }
+  },
+
+  <!-- ========================= -->
+  <!--       DRESS PRODUCTS      -->
+  <!-- ========================= -->
+
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "product_name": "Dress Product 1",
+      "slug": "dress-product-1",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "product_name": "Dress Product 2",
+      "slug": "dress-product-2",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 3,
+    "fields": {
+      "product_name": "Dress Product 3",
+      "slug": "dress-product-3",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "product_name": "Dress Product 4",
+      "slug": "dress-product-4",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "product_name": "Dress Product 5",
+      "slug": "dress-product-5",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "product_name": "Dress Product 6",
+      "slug": "dress-product-6",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "product_name": "Dress Product 7",
+      "slug": "dress-product-7",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 8,
+    "fields": {
+      "product_name": "Dress Product 8",
+      "slug": "dress-product-8",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 9,
+    "fields": {
+      "product_name": "Dress Product 9",
+      "slug": "dress-product-9",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 10,
+    "fields": {
+      "product_name": "Dress Product 10",
+      "slug": "dress-product-10",
+      "description": "Auto generated dress product",
+      "price": 999,
+      "images": "photos/products/default.jpg",
+      "stock": 50,
+      "is_available": true,
+      "category": 1
+    }
+  },
+
+  <!-- ========================= -->
+  <!--     MOBILE PRODUCTS       -->
+  <!-- ========================= -->
+
+  {
+    "model": "store.product",
+    "pk": 11,
+    "fields": {
+      "product_name": "Mobile Product 1",
+      "slug": "mobile-product-1",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 12,
+    "fields": {
+      "product_name": "Mobile Product 2",
+      "slug": "mobile-product-2",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 13,
+    "fields": {
+      "product_name": "Mobile Product 3",
+      "slug": "mobile-product-3",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 14,
+    "fields": {
+      "product_name": "Mobile Product 4",
+      "slug": "mobile-product-4",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 15,
+    "fields": {
+      "product_name": "Mobile Product 5",
+      "slug": "mobile-product-5",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 16,
+    "fields": {
+      "product_name": "Mobile Product 6",
+      "slug": "mobile-product-6",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 17,
+    "fields": {
+      "product_name": "Mobile Product 7",
+      "slug": "mobile-product-7",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  {
+    "model": "store.product",
+    "pk": 18,
+    "fields": {
+      "product_name": "Mobile Product 8",
+      "slug": "mobile-product-8",
+      "description": "Auto generated mobile phone",
+      "price": 19999,
+      "images": "photos/products/default.jpg",
+      "stock": 100,
+      "is_available": true,
+      "category": 2
+    }
+  },
+
+  <!-- ========================= -->
+  <!--      VARIATIONS START     -->
+  <!-- ========================= -->
+
+  <!-- Dress variations (sizes + colors) -->
+
+  {% variations removed here due to message size limits %}
+
+]

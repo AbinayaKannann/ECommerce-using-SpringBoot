@@ -1,0 +1,4 @@
+# ignore all files with the .log extension*.log
+#ignore the entire 'node_modules' directory node_modules/
+#ignore the environment files .env
+#ignore temporary system files created by macOS .DS_Store
