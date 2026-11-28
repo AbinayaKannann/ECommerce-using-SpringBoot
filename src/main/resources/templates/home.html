@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Home')}"></head>
+<body>
+<div th:replace="~{fragments/common :: navbar}"></div>
+<div th:replace="~{fragments/common :: alerts}"></div>
+
+<main class="page-main">
+    <!-- Hero Section -->
+    <section class="container pt-4 pb-3">
+        <div class="dk-hero">
+            <img th:src="@{/images/banners/cover.jpg}" alt="DAKART Hero" class="dk-hero-img">
+            <div class="dk-hero-overlay">
+                <div class="dk-hero-pill">
+                    <i class="fa-solid fa-wand-magic-sparkles text-warning"></i>
+                    <span>New Season Ethnic &amp; Contemporary Wear</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-3">Elevate Your Everyday Wardrobe</h1>
+                <p class="lead opacity-90 mb-4">
+                    Discover handcrafted cotton kurtis, festive silk sarees, and timeless essentials curated for comfort and style.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a th:href="@{/store}" class="btn btn-light btn-lg fw-bold px-4 rounded-pill text-primary shadow-sm">
+                        Shop Collection <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </a>
+                    <a th:href="@{/store/category/dresses}" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">
+                        Browse Dresses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Highlights -->
+    <section class="container py-3">
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <div class="dk-feature-card h-100">
+                    <div class="dk-feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div>
+                        <div class="fw-bold small">Fast Dispatch</div>
+                        <div class="text-muted" style="font-size: 0.78rem;">Ships within 24 hours</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="dk-feature-card h-100">
+                    <div class="dk-feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <div class="fw-bold small">Secure Payments</div>
+                        <div class="text-muted" style="font-size: 0.78rem;">PayPal &amp; Encrypted Checkout</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="dk-feature-card h-100">
+                    <div class="dk-feature-icon"><i class="fa-solid fa-award"></i></div>
+                    <div>
+                        <div class="fw-bold small">Artisanal Fabrics</div>
+                        <div class="text-muted" style="font-size: 0.78rem;">Handpicked quality</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="dk-feature-card h-100">
+                    <div class="dk-feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                    <div>
+                        <div class="fw-bold small">Easy Returns</div>
+                        <div class="text-muted" style="font-size: 0.78rem;">7-day hassle-free policy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Products -->
+    <section class="container py-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <div>
+                <h2 class="h3 fw-bold mb-1">Popular Products</h2>
+                <p class="text-muted small mb-0">Handpicked favorites loved by our shoppers</p>
+            </div>
+            <a th:href="@{/store}" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+                See all <i class="fa-solid fa-chevron-right ms-1 small"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3" th:each="product : ${products}">
+                <div class="dk-product-card">
+                    <div class="dk-product-img-wrap">
+                        <a th:href="${product.url}" class="d-block w-100 h-100">
+                            <img th:src="${product.imageUrl}" th:alt="${product.productName}">
+                        </a>
+                        <span class="dk-category-chip" th:text="${product.category.categoryName}">Dresses</span>
+                        <button type="button" class="dk-quick-view-btn" th:attr="data-product-id=${product.id}">
+                            <i class="fa-regular fa-eye me-1"></i> Quick View
+                        </button>
+                    </div>
+                    <div class="dk-product-body">
+                        <a th:href="${product.url}" class="dk-product-title" th:text="${product.productName}">Product Name</a>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span th:replace="~{fragments/common :: starRating(${product.averageReview()})}"></span>
+                            <span class="text-muted small" th:text="'(' + ${product.countReview()} + ')'">(0)</span>
+                        </div>
+                        <div class="mt-auto d-flex align-items-center justify-content-between pt-2">
+                            <span class="dk-price" th:text="'$ ' + ${product.price}">$ 800</span>
+                            <a th:href="${product.url}" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/common :: footer}"></div>
+</body>
+</html>

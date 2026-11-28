@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head(${isSearch} ? 'Search Results' : 'Store')}"></head>
+<body>
+<div th:replace="~{fragments/common :: navbar}"></div>
+<div th:replace="~{fragments/common :: alerts}"></div>
+
+<main class="page-main">
+    <!-- Page Header -->
+    <section class="dk-page-header py-4">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+                <h1 class="h3 fw-bold mb-1" th:if="${isSearch}">
+                    Search Results <span class="text-primary" th:if="${keyword != null and !keyword.isEmpty()}" th:text="'for &quot;' + ${keyword} + '&quot;'"></span>
+                </h1>
+                <h1 class="h3 fw-bold mb-1" th:unless="${isSearch}"
+                    th:text="${activeCategory != null ? activeCategory.categoryName : 'Our Store'}">Our Store</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb small mb-0">
+                        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+                        <li class="breadcrumb-item"><a th:href="@{/store}">Store</a></li>
+                        <li class="breadcrumb-item active" th:if="${activeCategory != null}" th:text="${activeCategory.categoryName}">Category</li>
+                    </ol>
+                </nav>
+            </div>
+            <span class="badge bg-primary-subtle text-primary fs-6 px-3 py-2 rounded-pill">
+                <b th:text="${productCount}">0</b> items found
+            </span>
+        </div>
+    </section>
+
+    <section class="container py-4">
+        <div class="row g-4">
+            <!-- Sidebar Filters -->
+            <aside class="col-lg-3">
+                <div class="dk-card p-3 mb-3">
+                    <h6 class="fw-bold text-uppercase small text-muted mb-3"><i class="fa-solid fa-layer-group me-2 text-primary"></i>Categories</h6>
+                    <div class="list-group list-group-flush">
+                        <a th:href="@{/store}"
+                           class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 mb-1 fw-semibold"
+                           th:classappend="${activeCategory == null and !isSearch} ? 'active bg-primary text-white'">
+                            All Products
+                        </a>
+                        <a th:each="cat : ${links}"
+                           th:href="${cat.url}"
+                           class="list-group-item list-group-item-action bg-transparent border-0 rounded-3 mb-1 fw-semibold"
+                           th:classappend="${activeCategory != null and activeCategory.id == cat.id} ? 'active bg-primary text-white'"
+                           th:text="${cat.categoryName}">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Price Range Filter -->
+                <div class="dk-card p-3" th:if="${!isSearch}">
+                    <h6 class="fw-bold text-uppercase small text-muted mb-3"><i class="fa-solid fa-sliders me-2 text-primary"></i>Price Filter</h6>
+                    <form method="GET" th:action="${categorySlug != null ? '/store/category/' + categorySlug : '/store'}">
+                        <input type="hidden" name="sort" th:value="${sort}">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small text-muted">Min ($)</label>
+                                <input type="number" name="minPrice" class="form-control form-control-sm" placeholder="0" th:value="${minPrice}">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small text-muted">Max ($)</label>
+                                <input type="number" name="maxPrice" class="form-control form-control-sm" placeholder="5000" th:value="${maxPrice}">
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-dk-primary btn-sm">Apply Filter</button>
+                            <a th:href="${categorySlug != null ? '/store/category/' + categorySlug : '/store'}" class="btn btn-light btn-sm">Reset</a>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="col-lg-9">
+                <!-- Toolbar -->
+                <div class="dk-card p-3 mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3" th:if="${!isSearch}">
+                    <span class="text-muted small">Showing page <b th:text="${currentPage}">1</b> of <b th:text="${totalPages == 0 ? 1 : totalPages}">1</b></span>
+                    <form method="GET" th:action="${categorySlug != null ? '/store/category/' + categorySlug : '/store'}" class="d-flex align-items-center gap-2">
+                        <input type="hidden" name="minPrice" th:value="${minPrice}" th:if="${minPrice != null}">
+                        <input type="hidden" name="maxPrice" th:value="${maxPrice}" th:if="${maxPrice != null}">
+                        <label class="small text-muted fw-semibold mb-0">Sort:</label>
+                        <select name="sort" class="form-select form-select-sm" style="width: auto;" onchange="this.form.submit()">
+                            <option value="default" th:selected="${sort == 'default'}">Featured</option>
+                            <option value="newest" th:selected="${sort == 'newest'}">Newest Arrivals</option>
+                            <option value="price_asc" th:selected="${sort == 'price_asc'}">Price: Low to High</option>
+                            <option value="price_desc" th:selected="${sort == 'price_desc'}">Price: High to Low</option>
+                        </select>
+                    </form>
+                </div>
+
+                <div class="row g-4" th:if="${products != null and !products.isEmpty()}">
+                    <div class="col-12 col-sm-6 col-md-4" th:each="product : ${products.content}">
+                        <div class="dk-product-card">
+                            <div class="dk-product-img-wrap">
+                                <a th:href="${product.url}" class="d-block w-100 h-100">
+                                    <img th:src="${product.imageUrl}" th:alt="${product.productName}">
+                                </a>
+                                <span class="dk-category-chip" th:text="${product.category.categoryName}">Category</span>
+                                <button type="button" class="dk-quick-view-btn" th:attr="data-product-id=${product.id}">
+                                    <i class="fa-regular fa-eye me-1"></i> Quick View
+                                </button>
+                            </div>
+                            <div class="dk-product-body">
+                                <a th:href="${product.url}" class="dk-product-title" th:text="${product.productName}">Product</a>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span th:replace="~{fragments/common :: starRating(${product.averageReview()})}"></span>
+                                    <span class="text-muted small" th:text="'(' + ${product.countReview()} + ')'">(0)</span>
+                                </div>
+                                <div class="mt-auto">
+                                    <div class="dk-price mb-2" th:text="'$ ' + ${product.price}">$ 800</div>
+                                    <a th:href="${product.url}" class="btn btn-dk-primary btn-sm w-100">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${products == null or products.isEmpty()}" class="dk-card p-5 text-center">
+                    <i class="fa-solid fa-box-open display-4 text-muted mb-3"></i>
+                    <h4>No results found</h4>
+                    <p class="text-muted">Try adjusting your search or filter criteria.</p>
+                    <a th:href="@{/store}" class="btn btn-dk-primary">Back to All Products</a>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-4" th:if="${totalPages > 1}">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item" th:classappend="${currentPage <= 1} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{${isSearch ? '/store/search' : (categorySlug != null ? '/store/category/' + categorySlug : '/store')}(page=${currentPage - 1}, keyword=${keyword}, sort=${sort}, minPrice=${minPrice}, maxPrice=${maxPrice})}">
+                                Previous
+                            </a>
+                        </li>
+                        <li class="page-item" th:each="i : ${#numbers.sequence(1, totalPages)}"
+                            th:classappend="${i == currentPage} ? 'active'">
+                            <a class="page-link"
+                               th:href="@{${isSearch ? '/store/search' : (categorySlug != null ? '/store/category/' + categorySlug : '/store')}(page=${i}, keyword=${keyword}, sort=${sort}, minPrice=${minPrice}, maxPrice=${maxPrice})}"
+                               th:text="${i}">1</a>
+                        </li>
+                        <li class="page-item" th:classappend="${currentPage >= totalPages} ? 'disabled'">
+                            <a class="page-link"
+                               th:href="@{${isSearch ? '/store/search' : (categorySlug != null ? '/store/category/' + categorySlug : '/store')}(page=${currentPage + 1}, keyword=${keyword}, sort=${sort}, minPrice=${minPrice}, maxPrice=${maxPrice})}">
+                                Next
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/common :: footer}"></div>
+</body>
+</html>

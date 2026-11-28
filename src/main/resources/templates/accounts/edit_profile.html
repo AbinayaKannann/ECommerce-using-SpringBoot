@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Edit Profile')}"></head>
+<body>
+<div th:replace="~{fragments/common :: navbar}"></div>
+<div th:replace="~{fragments/common :: alerts}"></div>
+
+<main class="page-main py-4">
+    <div class="container">
+        <div class="row">
+            <aside th:replace="~{fragments/dashboard_sidebar :: sidebar}"></aside>
+
+            <div class="col-lg-9">
+                <div class="dk-card p-4">
+                    <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-4">
+                        <h4 class="fw-bold mb-0">Edit Your Profile</h4>
+                        <img id="profilePicturePreview" th:src="${userProfile.profilePictureUrl}" alt="Profile Picture"
+                             class="rounded-circle border shadow-sm" width="68" height="68" style="object-fit: cover;">
+                    </div>
+
+                    <form th:action="@{/accounts/edit_profile}" th:object="${profileDto}" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">First Name</label>
+                                <input type="text" th:field="*{firstName}" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Last Name</label>
+                                <input type="text" th:field="*{lastName}" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Phone Number</label>
+                                <input type="text" th:field="*{phoneNumber}" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Profile Picture</label>
+                                <input type="file" id="profilePictureInput" name="profilePictureFile" accept="image/*" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Address Line 1</label>
+                            <input type="text" th:field="*{addressLine1}" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Address Line 2</label>
+                            <input type="text" th:field="*{addressLine2}" class="form-control">
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">City</label>
+                                <input type="text" th:field="*{city}" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">State</label>
+                                <input type="text" th:field="*{state}" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Country</label>
+                                <input type="text" th:field="*{country}" class="form-control">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-dk-primary px-4">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/common :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Review & Payment')}"></head>
+<body>
+<div th:replace="~{fragments/common :: navbar}"></div>
+<div th:replace="~{fragments/common :: alerts}"></div>
+
+<main class="page-main py-4">
+    <div class="container">
+        <div class="dk-stepper-wrap">
+            <div class="dk-stepper">
+                <div class="dk-step done"><span class="dk-step-num"><i class="fa-solid fa-check"></i></span> Shopping Cart</div>
+                <div class="dk-step done"><span class="dk-step-num"><i class="fa-solid fa-check"></i></span> Shipping &amp; Billing</div>
+                <div class="dk-step active"><span class="dk-step-num">3</span> Payment</div>
+                <div class="dk-step"><span class="dk-step-num">4</span> Order Complete</div>
+            </div>
+        </div>
+
+        <h2 class="text-center fw-bold mb-4">Review Your Order and Make Payment</h2>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="dk-card p-4 mb-3">
+                    <h5 class="fw-bold border-bottom pb-2 mb-3">Billing Address</h5>
+                    <p class="mb-1 fw-semibold" th:text="${order.fullName()}">Name</p>
+                    <p class="mb-1 text-secondary" th:text="${order.fullAddress()}">Address</p>
+                    <p class="mb-1 text-secondary" th:text="${order.city + ', ' + order.state}">City, State</p>
+                    <p class="mb-1 text-secondary" th:text="${order.country}">Country</p>
+                    <p class="mb-1 text-secondary" th:text="${order.email}">Email</p>
+                    <p class="mb-0 text-secondary" th:text="${order.phone}">Phone</p>
+                    <p class="mt-2 mb-0 small" th:if="${order.orderNote != null and !order.orderNote.isEmpty()}">
+                        <b>Order Note:</b> <span th:text="${order.orderNote}"></span>
+                    </p>
+                </div>
+
+                <div class="dk-card p-4 mb-3">
+                    <h5 class="fw-bold border-bottom pb-2 mb-3">Payment Method</h5>
+                    <p class="mb-0"><i class="fa-brands fa-paypal text-primary me-2"></i>PayPal / Express Demo Checkout</p>
+                </div>
+
+                <div class="dk-card p-4">
+                    <h5 class="fw-bold border-bottom pb-2 mb-3">Review Products</h5>
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light small text-uppercase text-muted">
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="cartItem : ${cartItems}">
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img th:src="${cartItem.product.imageUrl}" class="rounded border" style="width: 56px; height: 56px; object-fit: cover;">
+                                        <div>
+                                            <a th:href="${cartItem.product.url}" class="fw-semibold text-dark" th:text="${cartItem.product.productName}">Product</a>
+                                            <div class="small text-muted" th:each="v : ${cartItem.variations}" th:text="${v.capCategory + ': ' + v.capValue}"></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="fw-semibold" th:text="${cartItem.quantity}">1</td>
+                                <td>
+                                    <div class="fw-bold" th:text="'$ ' + ${#numbers.formatDecimal(cartItem.subTotal(), 1, 2)}">$0</div>
+                                    <small class="text-muted" th:text="'$ ' + ${cartItem.product.price} + ' each'"></small>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="dk-card p-4 mb-3">
+                    <h5 class="fw-bold mb-3">Payment Summary</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Order #</span>
+                        <span class="fw-bold" th:text="${order.orderNumber}">2026</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Total price:</span>
+                        <span th:text="'$ ' + ${#numbers.formatDecimal(total, 1, 2)}">$0</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Tax:</span>
+                        <span th:text="'$ ' + ${#numbers.formatDecimal(tax, 1, 2)}">$0</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+                        <span>Grand Total:</span>
+                        <span class="text-primary" th:text="'$ ' + ${#numbers.formatDecimal(grandTotal, 1, 2)}">$0</span>
+                    </div>
+                    <p class="text-center mb-3">
+                        <img th:src="@{/images/misc/payments.png}" height="26" alt="Payments">
+                    </p>
+
+                    <div id="paypal-button-container" class="mb-3"></div>
+
+                    <div class="text-center text-muted small my-2">&mdash; or test instantly &mdash;</div>
+                    <div class="d-grid">
+                        <button type="button" id="demoPayBtn" class="btn btn-success btn-lg fw-semibold">
+                            <i class="fa-solid fa-bolt me-2"></i>Simulate Instant Payment
+                        </button>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning small rounded-3 border-0 shadow-sm">
+                    <b>Please Note:</b> This is a demo store. Use the PayPal sandbox button or "Simulate Instant Payment" without real money.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/common :: footer}"></div>
+
+<script th:if="${paypalClientId != null and !paypalClientId.isEmpty()}"
+        th:src="'https://www.paypal.com/sdk/js?client-id=' + ${paypalClientId} + '&currency=USD'"></script>
+
+<script th:inline="javascript">
+    const amount = /*[[${grandTotal}]]*/ 0;
+    const orderID = /*[[${order.orderNumber}]]*/ '';
+    const paymentUrl = /*[[@{/orders/payments}]]*/ '/orders/payments';
+    const redirectUrl = /*[[@{/orders/order_complete}]]*/ '/orders/order_complete';
+    const csrfHeader = /*[[${_csrf.headerName}]]*/ 'X-XSRF-TOKEN';
+    const csrfToken = /*[[${_csrf.token}]]*/ '';
+
+    function submitPaymentToServer(transId, paymentMethod, status) {
+        const headers = { 'Content-Type': 'application/json' };
+        headers[csrfHeader] = csrfToken;
+
+        return fetch(paymentUrl, {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify({
+                orderID: orderID,
+                transID: transId,
+                payment_method: paymentMethod,
+                status: status
+            })
+        })
+        .then(res => {
+            if (!res.ok) throw new Error('Payment recording failed');
+            return res.json();
+        })
+        .then(data => {
+            window.location.href = redirectUrl + '?order_number=' + encodeURIComponent(data.order_number) + '&payment_id=' + encodeURIComponent(data.transID);
+        });
+    }
+
+    document.getElementById('demoPayBtn').addEventListener('click', function () {
+        this.disabled = true;
+        this.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+        const demoTransId = 'PAY-' + Date.now();
+        submitPaymentToServer(demoTransId, 'PayPal', 'COMPLETED').catch(err => {
+            alert('Error: ' + err.message);
+            this.disabled = false;
+            this.innerHTML = '<i class="fa-solid fa-bolt me-2"></i>Simulate Instant Payment';
+        });
+    });
+
+    if (typeof paypal !== 'undefined') {
+        paypal.Buttons({
+            style: { color: 'blue', shape: 'rect', label: 'pay', height: 40 },
+            createOrder: function (data, actions) {
+                return actions.order.create({
+                    purchase_units: [{ amount: { value: String(amount) } }]
+                });
+            },
+            onApprove: function (data, actions) {
+                return actions.order.capture().then(function (details) {
+                    return submitPaymentToServer(details.id, 'PayPal', details.status);
+                });
+            }
+        }).render('#paypal-button-container');
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Checkout')}"></head>
+<body>
+<div th:replace="~{fragments/common :: navbar}"></div>
+<div th:replace="~{fragments/common :: alerts}"></div>
+
+<main class="page-main py-4">
+    <div class="container">
+        <div class="dk-stepper-wrap">
+            <div class="dk-stepper">
+                <div class="dk-step done"><span class="dk-step-num"><i class="fa-solid fa-check"></i></span> Shopping Cart</div>
+                <div class="dk-step active"><span class="dk-step-num">2</span> Shipping &amp; Billing</div>
+                <div class="dk-step"><span class="dk-step-num">3</span> Payment</div>
+                <div class="dk-step"><span class="dk-step-num">4</span> Order Complete</div>
+            </div>
+        </div>
+
+        <form th:action="@{/orders/place_order}" method="POST">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <div class="row g-4">
+                <!-- Billing Address -->
+                <div class="col-lg-6">
+                    <div class="dk-card p-4">
+                        <h4 class="fw-bold mb-4"><i class="fa-regular fa-address-card me-2 text-primary"></i>Billing Address</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">First Name</label>
+                                <input type="text" name="firstName" class="form-control" th:value="${currentUser?.firstName}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Last Name</label>
+                                <input type="text" name="lastName" class="form-control" th:value="${currentUser?.lastName}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Email</label>
+                                <input type="email" name="email" class="form-control" th:value="${currentUser?.email}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">Phone Number</label>
+                                <input type="text" name="phone" class="form-control" th:value="${currentUser?.phoneNumber}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Address Line 1</label>
+                                <input type="text" name="addressLine1" class="form-control" th:value="${userProfile?.addressLine1}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Address Line 2</label>
+                                <input type="text" name="addressLine2" class="form-control" th:value="${userProfile?.addressLine2}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">City</label>
+                                <input type="text" name="city" class="form-control" th:value="${userProfile?.city}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">State</label>
+                                <input type="text" name="state" class="form-control" th:value="${userProfile?.state}" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Country</label>
+                                <input type="text" name="country" class="form-control" th:value="${userProfile?.country}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">Order Note</label>
+                                <textarea name="orderNote" rows="2" class="form-control" placeholder="Delivery instructions (optional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Review -->
+                <div class="col-lg-6">
+                    <div class="dk-card p-4">
+                        <h4 class="fw-bold mb-4"><i class="fa-solid fa-bag-shopping me-2 text-primary"></i>Order Review</h4>
+                        <div class="table-responsive mb-3">
+                            <table class="table align-middle">
+                                <thead class="table-light small text-uppercase text-muted">
+                                <tr>
+                                    <th>Product</th>
+                                    <th class="text-center">Qty</th>
+                                    <th class="text-end">Price</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="cartItem : ${cartItems}">
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img th:src="${cartItem.product.imageUrl}" class="rounded border" style="width: 48px; height: 48px; object-fit: cover;">
+                                            <div>
+                                                <a th:href="${cartItem.product.url}" class="fw-semibold text-dark small d-block" th:text="${cartItem.product.productName}">Product</a>
+                                                <small class="text-muted d-block" th:each="v : ${cartItem.variations}" th:text="${v.capCategory + ': ' + v.capValue}"></small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center fw-semibold" th:text="${cartItem.quantity}">1</td>
+                                    <td class="text-end">
+                                        <div class="fw-bold small" th:text="'$ ' + ${#numbers.formatDecimal(cartItem.subTotal(), 1, 2)}">$0</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;" th:text="'$' + ${cartItem.product.price} + ' each'"></div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="dk-glass-soft p-3 mb-4">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="text-muted">Subtotal</span>
+                                <span th:text="'$ ' + ${#numbers.formatDecimal(total, 1, 2)}">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between small mb-2">
+                                <span class="text-muted">Tax (2%)</span>
+                                <span th:text="'$ ' + ${#numbers.formatDecimal(tax, 1, 2)}">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-2">
+                                <span>Grand Total</span>
+                                <span class="text-primary" th:text="'$ ' + ${#numbers.formatDecimal(grandTotal, 1, 2)}">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-dk-primary btn-lg">Place Order</button>
+                            <a th:href="@{/store}" class="btn btn-light border">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/common :: footer}"></div>
+</body>
+</html>

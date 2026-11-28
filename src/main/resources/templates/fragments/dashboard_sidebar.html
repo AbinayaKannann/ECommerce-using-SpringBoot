@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<aside th:fragment="sidebar" class="col-lg-3 mb-4 dk-sidebar">
+    <div class="dk-card overflow-hidden">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item list-group-item-action"
+               th:classappend="${currentPath == '/accounts/' or currentPath == '/accounts' or currentPath.contains('/dashboard')} ? 'active'"
+               th:href="@{/accounts/dashboard}">
+                <i class="fa-solid fa-gauge"></i> Dashboard
+            </a>
+            <a class="list-group-item list-group-item-action"
+               th:classappend="${currentPath.contains('/my_orders') or currentPath.contains('/order_detail')} ? 'active'"
+               th:href="@{/accounts/my_orders}">
+                <i class="fa-solid fa-box-open"></i> My Orders
+            </a>
+            <a class="list-group-item list-group-item-action"
+               th:classappend="${currentPath.contains('/edit_profile')} ? 'active'"
+               th:href="@{/accounts/edit_profile}">
+                <i class="fa-solid fa-user-pen"></i> Edit Profile
+            </a>
+            <a class="list-group-item list-group-item-action"
+               th:classappend="${currentPath.contains('/change_password')} ? 'active'"
+               th:href="@{/accounts/change_password}">
+                <i class="fa-solid fa-key"></i> Change Password
+            </a>
+        </div>
+    </div>
+    <div class="d-grid mt-3">
+        <a class="btn btn-outline-danger rounded-3 fw-semibold" th:href="@{/accounts/logout}">
+            <i class="fa-solid fa-power-off me-2"></i> Log out
+        </a>
+    </div>
+</aside>
+</html>

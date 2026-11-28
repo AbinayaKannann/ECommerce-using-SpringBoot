@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('Sign In')}"></head>
+<body>
+<div th:replace="~{fragments/common :: navbar}"></div>
+
+<main class="page-main py-5">
+    <div class="container">
+        <!-- Verification Banner -->
+        <div th:if="${command == 'verification'}" class="dk-card p-4 mx-auto text-center border-primary" style="max-width: 680px;">
+            <div class="text-primary mb-2"><i class="fa-regular fa-envelope-open fs-1"></i></div>
+            <h4 class="fw-bold mb-2">Verify Your Email Address</h4>
+            <p class="text-secondary mb-3">
+                Thank you for registering with us. We have sent a verification email to
+                <strong th:text="${email}">your@email.com</strong>.
+            </p>
+            <div th:if="${devActivationLink != null}" class="alert alert-info small text-start">
+                <strong><i class="fa-solid fa-flask me-1"></i>Local Demo Mode:</strong>
+                Click to activate immediately:
+                <a th:href="${devActivationLink}" class="fw-bold text-decoration-underline ms-1">Activate Account Now</a>
+            </div>
+            <p class="mb-0 small">Already verified? <a th:href="@{/accounts/login}" class="fw-bold">Login</a></p>
+        </div>
+
+        <!-- Login Card -->
+        <div th:unless="${command == 'verification'}" class="mx-auto" style="max-width: 420px;">
+            <div th:replace="~{fragments/common :: alerts}"></div>
+
+            <div th:if="${devResetLink != null}" class="alert alert-info small rounded-3">
+                <strong><i class="fa-solid fa-flask me-1"></i>Local Demo Reset Link:</strong>
+                <a th:href="${devResetLink}" class="fw-bold text-decoration-underline">Reset Password Now</a>
+            </div>
+
+            <div class="dk-card p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-1">Welcome Back</h3>
+                    <p class="text-muted small mb-0">Sign in to manage orders and checkout faster</p>
+                </div>
+
+                <form th:action="@{/accounts/login}" method="POST">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <input type="hidden" name="next" th:value="${next}" th:if="${next != null}"/>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email Address</label>
+                        <input type="email" class="form-control form-control-lg" placeholder="name@example.com" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label small fw-semibold mb-0">Password</label>
+                            <a th:href="@{/accounts/forgotPassword}" class="small">Forgot password?</a>
+                        </div>
+                        <input type="password" class="form-control form-control-lg" placeholder="Enter password" name="password" required>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-dk-primary btn-lg">Sign In</button>
+                    </div>
+                </form>
+
+                <div class="mt-4 pt-3 border-top small text-muted">
+                    <div class="fw-semibold text-dark mb-1">Demo Accounts:</div>
+                    <div>Customer: <code>abishree2511@gmail.com</code> / <code>demo123</code></div>
+                    <div>Admin: <code>abi123@gmail.com</code> / <code>admin123</code></div>
+                </div>
+            </div>
+
+            <p class="text-center mt-4 small">
+                Don't have an account? <a th:href="@{/accounts/register}" class="fw-bold">Sign up</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/common :: footer}"></div>
+</body>
+</html>
